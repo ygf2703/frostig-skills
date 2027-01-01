@@ -1,0 +1,15 @@
+<!-- מסך ריק עם אופי / empty state -->
+<div class="es">
+  <span class="es-k">אין הרצות היום</span>
+  <b class="es-t">שקט כאן.<br>עוד לא חיברתם תיבת דואר.</b>
+  <p class="es-d">ברגע שחיבור יהיה פעיל, ההרצות יופיעו כאן לבד — בלי שתצטרכו לזכור להפעיל אותן.</p>
+  <button class="btn-primary" type="button">חיבור תיבת דואר</button>
+</div>
+
+/* CSS */
+.es{position:relative;overflow:hidden;padding:44px 28px;border:1px solid rgba(160,198,235,.14);background:radial-gradient(600px 200px at 80% 0%,rgba(130,190,242,.12),transparent 70%),#071526;display:grid;gap:12px;justify-items:start}
+.es::after{content:"";position:absolute;inset-inline-end:-40px;bottom:-60px;width:220px;height:220px;border:1px solid rgba(130,190,242,.18);transform:rotate(18deg)}
+.es-k{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#F2C744}
+.es-t{font-size:clamp(22px,3.4vw,30px);line-height:1.2;letter-spacing:-.8px;color:#E7EFF8;position:relative;z-index:1}
+.es-d{margin:0;max-width:44ch;font-size:13.5px;color:#9FB4CB;line-height:1.6;position:relative;z-index:1}
+.btn-primary{font-family:inherit;font-size:13px;font-weight:600;color:#04121F;background:#A9D6FA;border:0;padding:10px 20px;border-radius:2px;cursor:pointer;position:relative;z-index:1}
