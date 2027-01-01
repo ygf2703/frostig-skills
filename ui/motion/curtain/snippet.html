@@ -1,0 +1,54 @@
+<!-- מעבר דף וילון / curtain transition -->
+<div class="curtain" id="curtainDemo">
+  <div class="cveil" id="cveil"></div>
+  <section class="cpage on" id="pageA">
+    <h4>הזמנות ממתינות</h4><span class="sub">3 פריטים · עודכן לפני רגע</span>
+    <div class="crow" style="--i:0"><span class="k">הזמנה 1042 · דנה לוי</span><span class="v">₪1,840</span></div>
+    <div class="crow" style="--i:1"><span class="k">הזמנה 1043 · אורי גל</span><span class="v">₪620</span></div>
+    <div class="crow" style="--i:2"><span class="k">הזמנה 1044 · מעיין בר</span><span class="v">₪3,150</span></div>
+  </section>
+  <section class="cpage" id="pageB">
+    <h4>הזמנה 1042</h4><span class="sub">דנה לוי · אושרה</span>
+    <div class="cbig">₪1,840</div>
+    <div class="crow" style="--i:0"><span class="k">פריטים</span><span class="v">4</span></div>
+    <div class="crow" style="--i:1"><span class="k">אספקה</span><span class="v">יום ג׳</span></div>
+  </section>
+</div>
+<div class="curtain-bar"><button class="mini" type="button" id="cToggle">פתחו את הפריט</button><span class="tstate">מעבר בכל לחיצה</span></div>
+
+/* CSS */
+.curtain{position:relative;height:clamp(258px,33vw,316px);border:1px solid rgba(160,198,235,.16);overflow:hidden;background:#071526}
+.cpage{position:absolute;inset:0;padding:clamp(16px,2.8vw,26px);display:flex;flex-direction:column;gap:11px;background:linear-gradient(160deg,#0B1F38,#071526 70%);opacity:0;pointer-events:none}
+.cpage.on{opacity:1;pointer-events:auto;animation:cIn .7s cubic-bezier(.22,1,.36,1) both}
+.cpage.off{animation:cOut .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes cIn{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);opacity:1}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}}
+@keyframes cOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-5%)}}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid rgba(160,198,235,.1);background:rgba(130,190,242,.045)}
+.cpage.on .crow{animation:rIn .52s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.14s + var(--i,0)*65ms)}
+@keyframes rIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.crow .k{font-size:13px;color:#D3E2F0}
+.crow .v{font-size:12.5px;color:#82BEF2}
+.cpage h4{margin:0 0 2px;font-size:clamp(17px,2.4vw,22px)}
+.cpage .sub{font-size:12.5px;color:#6E86A0}
+.cbig{font-size:clamp(30px,5vw,42px);font-weight:700;letter-spacing:-1.5px;color:#A9D6FA;line-height:1}
+.cveil{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,rgba(130,190,242,.55),rgba(242,199,68,.2) 52%,rgba(130,190,242,.4));transform:translateX(105%);opacity:0}
+.cveil.run{animation:cVeil .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes cVeil{0%{transform:translateX(105%);opacity:0}16%{opacity:.9}52%{opacity:.45}100%{transform:translateX(-105%);opacity:0}}
+.curtain-bar{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+
+/* JS */
+(function(){
+  const a = document.getElementById('pageA'), b = document.getElementById('pageB');
+  const veil = document.getElementById('cveil'), btn = document.getElementById('cToggle');
+  let front = a;
+  btn.addEventListener('click', () => {
+    const back = front === a ? b : a;
+    veil.classList.remove('run');
+    void veil.offsetWidth;
+    veil.classList.add('run');
+    back.classList.remove('off'); back.classList.add('on');
+    front.classList.remove('on'); front.classList.add('off');
+    front = back;
+    btn.textContent = back === b ? 'חזרה לרשימה' : 'פתחו את הפריט';
+  });
+})();
