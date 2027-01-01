@@ -1,0 +1,33 @@
+<!-- שכבה שקופה / glass layer -->
+<div class="gl-scene">
+  <div class="gl-art" aria-hidden="true"></div>
+  <div class="gl-panel" id="glPanel">
+    <b>הרצה פעילה</b>
+    <p>12 מתוך 30 סוכנים סיימו. 2 ממתינים לאישור.</p>
+    <span class="gl-bar"><i style="width:40%"></i></span>
+  </div>
+</div>
+<label class="gl-ctl">שקיפות <input type="range" id="glRange" min="0" max="100" value="55"></label>
+
+/* CSS */
+.gl-scene{position:relative;height:220px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(160,198,235,.14)}
+.gl-art{position:absolute;inset:-20%;background:
+  radial-gradient(closest-side at 25% 30%,#4E8FD4,transparent 70%),
+  radial-gradient(closest-side at 70% 60%,#F2C744,transparent 65%),
+  radial-gradient(closest-side at 50% 85%,#82BEF2,transparent 70%),#071324;filter:saturate(1.1);opacity:.85}
+.gl-panel{position:relative;width:min(320px,84%);padding:20px;display:grid;gap:8px;background:rgba(11,29,51,var(--glass,.55));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 50px -26px rgba(0,0,0,.9);transition:background .25s}
+.gl-panel b{font-size:15px;color:#fff}
+.gl-panel p{margin:0;font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.5}
+.gl-bar{display:block;height:3px;background:rgba(255,255,255,.18);margin-top:4px}
+.gl-bar i{display:block;height:100%;background:#fff}
+.gl-ctl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:#6E86A0}
+.gl-ctl input{flex:1;max-width:220px;accent-color:#82BEF2}
+
+/* JS */
+(function(){
+  const range = document.getElementById('glRange');
+  const panel = document.getElementById('glPanel');
+  const set = () => panel.style.setProperty('--glass', (range.value / 100 * .95).toFixed(2));
+  range.addEventListener('input', set);
+  set();
+})();
