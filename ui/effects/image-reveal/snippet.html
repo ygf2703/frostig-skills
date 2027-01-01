@@ -1,0 +1,18 @@
+<!-- חשיפת תמונה / clip reveal -->
+<div class="ir-frame" id="irFrame" tabindex="0">
+  <div class="ir-layer ir-before"><span>לפני</span></div>
+  <div class="ir-layer ir-after"><span>אחרי</span></div>
+</div>
+<p class="ir-cap">העבירו את העכבר על המסגרת</p>
+
+/* CSS */
+.ir-frame{position:relative;height:220px;overflow:hidden;border:1px solid rgba(160,198,235,.18);cursor:ew-resize}
+.ir-layer{position:absolute;inset:0;display:grid;place-items:end start;padding:16px}
+.ir-layer span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;padding:4px 9px;background:rgba(4,11,24,.7);color:#DCEAF8}
+.ir-before{background:repeating-linear-gradient(135deg,#0B1D33 0 14px,#0A1929 14px 28px)}
+.ir-after{background:linear-gradient(150deg,#4E8FD4,#82BEF2 45%,#F2C744);clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.22,1,.36,1)}
+.ir-frame:hover .ir-after,.ir-frame:focus .ir-after,.ir-frame.open .ir-after{clip-path:inset(0 0 0 0)}
+.ir-cap{margin:12px 0 0;font-size:12.5px;color:#6E86A0}
+
+/* JS */
+document.getElementById('irFrame').addEventListener('click', e => e.currentTarget.classList.toggle('open'));
