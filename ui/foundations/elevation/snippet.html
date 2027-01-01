@@ -1,0 +1,15 @@
+<!-- עומק והצללה / elevation -->
+<div class="f-elev">
+  <div class="el el-0"><b>שטוח</b><span>תוכן רגיל, בתוך הזרימה</span></div>
+  <div class="el el-1"><b>מורם</b><span>כרטיס שאפשר ללחוץ עליו</span></div>
+  <div class="el el-2"><b>מרחף</b><span>תפריט, חלונית, גרירה</span></div>
+</div>
+
+/* CSS */
+.f-elev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.el{padding:20px 18px;display:grid;gap:6px;background:#0B1D33;border:1px solid rgba(160,198,235,.14)}
+.el b{font-size:14.5px}
+.el span{font-size:12px;color:#8FA9C2;line-height:1.45}
+.el-1{box-shadow:0 10px 24px -16px rgba(0,0,0,.9),0 0 0 1px rgba(130,190,242,.06)}
+.el-2{box-shadow:0 24px 44px -22px rgba(0,0,0,.95),0 0 24px -8px rgba(130,190,242,.35);border-color:rgba(130,190,242,.3)}
+@media (max-width:560px){.f-elev{grid-template-columns:1fr}}
