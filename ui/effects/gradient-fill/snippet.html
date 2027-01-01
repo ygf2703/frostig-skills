@@ -1,0 +1,8 @@
+<!-- מילוי גרדיאנט בטקסט / gradient text fill -->
+<h3 class="gf-title">ספריית ממשקים</h3>
+<p class="gf-sub">הגרדיאנט זז כל 12 שניות, לאט מספיק כדי לא למשוך תשומת לב מהתוכן.</p>
+
+/* CSS */
+.gf-title{margin:0;font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-2.4px;line-height:1.05;background:linear-gradient(100deg,#DFF0FF 0%,#82BEF2 28%,#F2C744 52%,#82BEF2 74%,#DFF0FF 100%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gfShift 12s ease-in-out infinite}
+@keyframes gfShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.gf-sub{margin:14px 0 0;font-size:13px;color:#6E86A0}
