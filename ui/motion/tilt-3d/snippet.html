@@ -1,0 +1,33 @@
+<!-- הטיה תלת-ממדית / 3D tilt -->
+<div class="tilt-scene">
+  <div class="tilt-card" id="tiltCard">
+    <span class="tl tl-1">פיננסים</span>
+    <b class="tl tl-2">₪128,400</b>
+    <span class="tl tl-3">+12.4% מהחודש שעבר</span>
+    <span class="tilt-shine" aria-hidden="true"></span>
+  </div>
+</div>
+
+/* CSS */
+.tilt-scene{perspective:900px;display:grid;place-items:center;padding:20px 0}
+.tilt-card{position:relative;width:min(320px,100%);padding:28px 24px;display:grid;gap:8px;background:linear-gradient(155deg,rgba(22,57,92,.95),rgba(7,19,36,.98));border:1px solid rgba(130,190,242,.28);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1);will-change:transform}
+.tilt-card b{font-size:34px;letter-spacing:-1.4px;color:#E7EFF8;transform:translateZ(26px)}
+.tl{transform:translateZ(0);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tl-1{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#F2C744;transform:translateZ(12px)}
+.tl-3{font-size:12.5px;color:#82BEF2;transform:translateZ(18px)}
+.tilt-shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--px,50%) var(--py,50%),rgba(169,214,250,.18),transparent 70%);opacity:0;transition:opacity .3s}
+.tilt-card:hover .tilt-shine{opacity:1}
+
+/* JS */
+(function(){
+  const card = document.getElementById('tiltCard');
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    card.style.transform = `rotateY(${(px - .5) * 16}deg) rotateX(${(.5 - py) * 12}deg)`;
+    card.style.setProperty('--px', px * 100 + '%');
+    card.style.setProperty('--py', py * 100 + '%');
+  });
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+})();
