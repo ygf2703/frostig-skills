@@ -1,0 +1,33 @@
+<!-- שלד טעינה / skeleton shimmer -->
+<div class="sk-demo" id="skDemo">
+  <div class="sk-card">
+    <span class="sk-line w40"></span>
+    <span class="sk-line w90"></span>
+    <span class="sk-line w70"></span>
+    <span class="sk-line w55"></span>
+  </div>
+  <button class="mini" type="button" id="skBtn">החלף לתוכן אמיתי</button>
+</div>
+
+/* CSS */
+.sk-demo{display:grid;gap:14px;max-width:420px}
+.sk-card{display:grid;gap:10px;padding:18px;border:1px solid rgba(160,198,235,.14);background:rgba(11,29,51,.6)}
+.sk-line{display:block;height:12px;border-radius:1px;background:linear-gradient(100deg,rgba(130,190,242,.10) 20%,rgba(130,190,242,.28) 40%,rgba(130,190,242,.10) 60%);background-size:220% 100%;animation:shimmer 1.5s linear infinite}
+.sk-line.w40{width:40%}.sk-line.w90{width:90%}.sk-line.w70{width:70%}.sk-line.w55{width:55%}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.sk-real{display:grid;gap:8px;padding:18px;border:1px solid rgba(130,190,242,.3);background:rgba(11,29,51,.85);animation:fadeIn .4s ease}
+.sk-real b{font-size:15px}
+.sk-real p{margin:0;font-size:13px;color:#9FB4CB;line-height:1.55}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* JS */
+document.getElementById('skBtn').addEventListener('click', e => {
+  const card = document.querySelector('#skDemo .sk-card');
+  if (!card) { location.reload(); return; }
+  const real = document.createElement('div');
+  real.className = 'sk-real';
+  real.innerHTML = '<b>הצעת מחיר 1042</b><p>אושרה על ידי הלקוח, ממתינה לחשבונית. עודכן לפני 4 דקות.</p>';
+  card.replaceWith(real);
+  e.target.textContent = 'רענון הדמו';
+  e.target.onclick = () => location.reload();
+});
