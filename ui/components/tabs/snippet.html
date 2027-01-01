@@ -1,0 +1,42 @@
+<!-- לשוניות עם קו / tabs with underline -->
+<div class="tabs" id="tabsDemo">
+  <div class="tabs-bar" role="tablist">
+    <button class="tab on" role="tab" aria-selected="true" type="button">סקירה</button>
+    <button class="tab" role="tab" aria-selected="false" type="button">קבצים</button>
+    <button class="tab" role="tab" aria-selected="false" type="button">היסטוריה</button>
+    <span class="tab-ind"></span>
+  </div>
+  <div class="tab-panel on">שלושה פריטים ממתינים לאישור.</div>
+  <div class="tab-panel">2 קבצים · PDF, XLSX</div>
+  <div class="tab-panel">5 שינויים בשבוע האחרון</div>
+</div>
+
+/* CSS */
+.tabs{display:grid;gap:14px}
+.tabs-bar{position:relative;display:flex;gap:4px;border-bottom:1px solid rgba(160,198,235,.16);overflow-x:auto}
+.tab{font-family:inherit;font-size:14px;font-weight:500;color:#8FA9C2;background:none;border:0;padding:10px 16px 12px;cursor:pointer;white-space:nowrap;transition:color .25s}
+.tab.on{color:#fff}
+.tab-ind{position:absolute;bottom:-1px;height:2px;width:0;background:#A9D6FA;transition:inset-inline-start .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1)}
+.tab-panel{display:none;font-size:13.5px;color:#9FB4CB}
+.tab-panel.on{display:block;animation:tabIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* JS */
+(function(){
+  const box = document.getElementById('tabsDemo');
+  const tabs = [...box.querySelectorAll('.tab')];
+  const panels = [...box.querySelectorAll('.tab-panel')];
+  const ind = box.querySelector('.tab-ind');
+  function move(el){
+    ind.style.insetInlineStart = el.offsetLeft + 'px';
+    ind.style.width = el.offsetWidth + 'px';
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+    panels.forEach(p => p.classList.remove('on'));
+    t.classList.add('on'); t.setAttribute('aria-selected','true');
+    panels[i].classList.add('on');
+    move(t);
+  }));
+  requestAnimationFrame(() => move(tabs[0]));
+})();
