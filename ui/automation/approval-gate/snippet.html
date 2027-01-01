@@ -1,0 +1,27 @@
+<!-- שער אישור / approval gate -->
+<div class="ag">
+  <span class="ag-k">ממתין לאישור · שליחה</span>
+  <b class="ag-t">לשלוח הצעת מחיר ל-MUZE?</b>
+  <p class="ag-d">ההצעה נשלחת למייל של אורן, ₪12,400, וממתינה לחתימה. אם לא תאושר, היא נשארת בטיוטה.</p>
+  <div class="ag-meta"><span>נמען: oren@muze.co.il</span><span>סכום: ₪12,400</span><span>תוקף: 14 יום</span></div>
+  <div class="ag-actions"><button class="mini" type="button" id="agNo">לא עכשיו</button><button class="btn-primary" type="button" id="agYes">אישור ושליחה</button></div>
+  <p class="ag-res" id="agRes"></p>
+</div>
+
+/* CSS */
+.ag{max-width:520px;display:grid;gap:10px;padding:22px;border:1px solid rgba(242,199,68,.28);background:linear-gradient(150deg,rgba(242,199,68,.06),rgba(7,19,36,.5) 60%)}
+.ag-k{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#F2C744}
+.ag-t{font-size:19px;letter-spacing:-.4px;color:#E7EFF8}
+.ag-d{margin:0;font-size:13.5px;color:#9FB4CB;line-height:1.6}
+.ag-meta{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.ag-meta span{font-size:11.5px;color:#8FA9C2;border:1px solid rgba(160,198,235,.16);padding:3px 8px}
+.ag-actions{display:flex;gap:10px;margin-top:6px}
+.ag-res{margin:6px 0 0;font-size:12.5px;color:#A9D6FA;min-height:1.2em}
+.btn-primary{font-family:inherit;font-size:13px;font-weight:600;color:#04121F;background:#A9D6FA;border:0;padding:9px 18px;border-radius:2px;cursor:pointer}
+
+/* JS */
+(function(){
+  const res = document.getElementById('agRes');
+  document.getElementById('agYes').addEventListener('click', () => { res.textContent = 'נשלח. ההצעה ממתינה לחתימה אצל אורן.'; });
+  document.getElementById('agNo').addEventListener('click', () => { res.textContent = 'נשאר בטיוטה. אפשר לחזור לזה מחר.'; });
+})();
