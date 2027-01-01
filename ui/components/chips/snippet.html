@@ -1,0 +1,30 @@
+<!-- צ׳יפים לסינון / filter chips -->
+<div class="chips" id="chipsDemo">
+  <button class="chip on" type="button" data-n="12">הכול <b>12</b></button>
+  <button class="chip" type="button" data-n="5">פעיל <b>5</b></button>
+  <button class="chip" type="button" data-n="4">ממתין <b>4</b></button>
+  <button class="chip" type="button" data-n="3">סגור <b>3</b></button>
+</div>
+<p class="chips-out" id="chipsOut">מציג 12 פריטים</p>
+
+/* CSS */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;color:#9FB4CB;background:rgba(130,190,242,.05);border:1px solid rgba(160,198,235,.18);border-radius:2px;padding:7px 12px;cursor:pointer;transition:.22s}
+.chip b{font-weight:600;color:#6E86A0;font-size:11.5px}
+.chip:hover{border-color:rgba(130,190,242,.45);color:#DCEAF8}
+.chip.on{background:rgba(130,190,242,.18);border-color:#82BEF2;color:#fff}
+.chip.on b{color:#F2C744}
+.chips-out{margin:14px 0 0;font-size:12.5px;color:#6E86A0}
+
+/* JS */
+(function(){
+  const chips = [...document.querySelectorAll('#chipsDemo .chip')];
+  const out = document.getElementById('chipsOut');
+  chips.forEach(c => c.addEventListener('click', () => {
+    if (c.dataset.n === '12') { chips.forEach(x => x.classList.remove('on')); c.classList.add('on'); }
+    else { chips[0].classList.remove('on'); c.classList.toggle('on'); }
+    if (!chips.slice(1).some(x => x.classList.contains('on'))) { chips.forEach(x => x.classList.remove('on')); chips[0].classList.add('on'); }
+    const total = chips.filter(x => x.classList.contains('on')).reduce((s, x) => s + Number(x.dataset.n), 0);
+    out.textContent = `מציג ${total} פריטים`;
+  }));
+})();
