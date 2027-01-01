@@ -1,0 +1,39 @@
+<!-- טקסט שעולה מהמסכה / masked text -->
+<div class="maskwrap" id="maskDemo">
+  <div class="msweep"></div>
+  <h3 class="maskline" id="maskLine">
+    <span class="w" style="--i:0"><i>ממשק</i></span>
+    <span class="w" style="--i:1"><i>שלא</i></span>
+    <span class="w grad" style="--i:2"><i>נראה</i></span>
+    <span class="w" style="--i:3"><i>כמו</i></span>
+    <span class="w dim" style="--i:4"><i>כל השאר</i></span>
+  </h3>
+</div>
+<button class="mini" type="button" id="maskReplay">הפעילו שוב</button>
+
+/* CSS */
+.maskwrap{position:relative;padding:18px 0 6px;overflow:hidden}
+.maskline{margin:0;display:flex;flex-wrap:wrap;gap:0 .32em;font-size:clamp(26px,5vw,50px);line-height:1.14;font-weight:700;letter-spacing:-1.4px;color:#E7EFF8}
+.maskline .w{display:inline-block;overflow:hidden;padding-bottom:.08em}
+.maskline .w>i{display:inline-block;font-style:normal;transform:translateY(114%);transition:transform .85s cubic-bezier(.22,1,.36,1),font-weight .4s ease;transition-delay:calc(var(--i,0)*78ms),0s;will-change:transform}
+.maskline.on .w>i{transform:none}
+.maskline .w.grad>i{background:linear-gradient(100deg,#DFF0FF,#82BEF2 48%,#F2C744);-webkit-background-clip:text;background-clip:text;color:transparent}
+.maskline .w.dim>i{color:#7E96AF}
+.maskline .w:hover>i{font-weight:800}
+.msweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 34%,rgba(255,255,255,.16) 50%,transparent 66%);transform:translateX(-130%);opacity:0}
+.maskwrap.on .msweep{animation:mSweep 1.15s .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes mSweep{0%{transform:translateX(-130%);opacity:0}25%{opacity:1}100%{transform:translateX(130%);opacity:0}}
+
+/* JS */
+(function(){
+  const wrap = document.getElementById('maskDemo'), line = document.getElementById('maskLine');
+  function play(){
+    wrap.classList.remove('on'); line.classList.remove('on');
+    void line.offsetWidth;
+    wrap.classList.add('on'); line.classList.add('on');
+  }
+  new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => { if (en.isIntersecting) { play(); obs.disconnect(); } });
+  }, { threshold: .35 }).observe(wrap);
+  document.getElementById('maskReplay').addEventListener('click', play);
+})();
