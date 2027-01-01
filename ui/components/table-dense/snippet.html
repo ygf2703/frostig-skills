@@ -1,0 +1,26 @@
+<!-- טבלה צפופה / dense table -->
+<div class="tb-wrap">
+  <table class="tb">
+    <thead><tr><th>לקוח</th><th>סטטוס</th><th>סכום</th><th>עדכון</th></tr></thead>
+    <tbody>
+      <tr><td>שבי חברון</td><td><span class="tb-tag run">פעיל</span></td><td class="num">₪12,400</td><td class="dim">היום</td></tr>
+      <tr><td>MUZE</td><td><span class="tb-tag wait">ממתין</span></td><td class="num">₪8,900</td><td class="dim">אתמול</td></tr>
+      <tr><td>ארבל טכנולוגיות</td><td><span class="tb-tag done">סגור</span></td><td class="num">₪21,000</td><td class="dim">30.12</td></tr>
+      <tr><td>עצמאי</td><td><span class="tb-tag run">פעיל</span></td><td class="num">₪3,150</td><td class="dim">28.12</td></tr>
+    </tbody>
+  </table>
+</div>
+
+/* CSS */
+.tb-wrap{overflow:auto;border:1px solid rgba(160,198,235,.16);max-height:260px}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+.tb th{position:sticky;top:0;z-index:1;text-align:start;font-weight:600;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:#6E86A0;background:#0A1B30;padding:11px 14px;border-bottom:1px solid rgba(160,198,235,.18)}
+.tb td{padding:11px 14px;color:#D3E2F0;border-bottom:1px solid rgba(160,198,235,.07)}
+.tb tbody tr{transition:background .18s}
+.tb tbody tr:hover{background:rgba(130,190,242,.07)}
+.tb td.num{font-variant-numeric:tabular-nums;color:#A9D6FA;letter-spacing:.2px}
+.tb td.dim{color:#6E86A0;font-size:12.5px}
+.tb-tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:1px;border:1px solid}
+.tb-tag.run{color:#A9D6FA;border-color:rgba(130,190,242,.45);background:rgba(130,190,242,.1)}
+.tb-tag.wait{color:#F2C744;border-color:rgba(242,199,68,.4);background:rgba(242,199,68,.08)}
+.tb-tag.done{color:#9FB4CB;border-color:rgba(160,198,235,.22)}
