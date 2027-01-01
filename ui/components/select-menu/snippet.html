@@ -1,0 +1,55 @@
+<!-- תפריט בחירה / select menu -->
+<div class="sel" id="selDemo">
+  <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="selLabel">בחרו לקוח</span><i>▾</i></button>
+  <ul class="sel-list" role="listbox">
+    <li role="option" tabindex="-1">שבי חברון</li>
+    <li role="option" tabindex="-1">MUZE</li>
+    <li role="option" tabindex="-1">ארבל טכנולוגיות</li>
+    <li role="option" tabindex="-1">עצמאי</li>
+  </ul>
+</div>
+
+/* CSS */
+.sel{position:relative;max-width:280px}
+.sel-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:inherit;font-size:14.5px;color:#DCEAF8;background:rgba(4,11,24,.55);border:1px solid rgba(160,198,235,.24);border-radius:2px;padding:12px 14px;cursor:pointer}
+.sel-btn i{font-style:normal;color:#82BEF2;transition:transform .25s}
+.sel.open .sel-btn{border-color:#A9D6FA}
+.sel.open .sel-btn i{transform:rotate(180deg)}
+.sel-list{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:5;margin:0;padding:6px;list-style:none;background:#0B1D33;border:1px solid rgba(130,190,242,.3);box-shadow:0 24px 40px -20px rgba(0,0,0,.9);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s cubic-bezier(.22,1,.36,1)}
+.sel.open .sel-list{opacity:1;transform:none;pointer-events:auto}
+.sel-list li{padding:9px 12px;font-size:14px;color:#C3D4E6;cursor:pointer;border-radius:1px}
+.sel-list li:hover,.sel-list li.act{background:rgba(130,190,242,.14);color:#fff}
+.sel-list li[aria-selected="true"]{color:#A9D6FA}
+.sel-list li[aria-selected="true"]::after{content:"✓";margin-inline-start:8px;color:#F2C744}
+
+/* JS */
+(function(){
+  const sel = document.getElementById('selDemo');
+  const btn = sel.querySelector('.sel-btn');
+  const list = sel.querySelector('.sel-list');
+  const label = document.getElementById('selLabel');
+  const opts = [...list.querySelectorAll('li')];
+  const open = v => { sel.classList.toggle('open', v); btn.setAttribute('aria-expanded', String(v)); };
+  btn.addEventListener('click', () => open(!sel.classList.contains('open')));
+  opts.forEach(o => o.addEventListener('click', () => {
+    opts.forEach(x => x.setAttribute('aria-selected','false'));
+    o.setAttribute('aria-selected','true');
+    label.textContent = o.textContent;
+    open(false);
+  }));
+  sel.addEventListener('keydown', e => {
+    if (e.key === 'Escape') open(false);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      open(true);
+      const i = opts.findIndex(o => o.classList.contains('act'));
+      const n = e.key === 'ArrowDown' ? Math.min(i + 1, opts.length - 1) : Math.max(i - 1, 0);
+      opts.forEach(o => o.classList.remove('act'));
+      opts[n < 0 ? 0 : n].classList.add('act');
+    }
+    if (e.key === 'Enter') {
+      const act = opts.find(o => o.classList.contains('act'));
+      if (act) act.click();
+    }
+  });
+})();
