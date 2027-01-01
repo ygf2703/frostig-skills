@@ -1,0 +1,37 @@
+<!-- שדה קלט / input field -->
+<div class="inp-wrap">
+  <div class="inp">
+    <input type="email" id="inpEmail" placeholder=" " autocomplete="off">
+    <label for="inpEmail">כתובת מייל</label>
+  </div>
+  <p class="inp-msg" id="inpMsg">נדרשת כתובת עם @ ונקודה</p>
+</div>
+
+/* CSS */
+.inp-wrap{max-width:340px;display:grid;gap:8px}
+.inp{position:relative}
+.inp input{width:100%;font-family:inherit;font-size:15px;color:#E7EFF8;background:rgba(4,11,24,.55);border:1px solid rgba(160,198,235,.24);border-radius:2px;padding:18px 14px 8px;transition:border-color .25s,box-shadow .25s}
+.inp label{position:absolute;inset-inline-start:14px;top:14px;font-size:15px;color:#7E96AF;pointer-events:none;transition:.22s cubic-bezier(.22,1,.36,1)}
+.inp input:focus{outline:none;border-color:#A9D6FA;box-shadow:0 0 0 3px rgba(130,190,242,.16)}
+.inp input:focus + label,.inp input:not(:placeholder-shown) + label{top:6px;font-size:11px;letter-spacing:.4px;color:#A9D6FA}
+.inp.ok input{border-color:rgba(130,190,242,.6)}
+.inp.err input{border-color:rgba(242,199,68,.75)}
+.inp.err label{color:#F2C744}
+.inp-msg{margin:0;font-size:12px;color:#6E86A0;transition:color .2s}
+.inp.err + .inp-msg{color:#F2C744}
+.inp.ok + .inp-msg{color:#9FB4CB}
+
+/* JS */
+(function(){
+  const input = document.getElementById('inpEmail');
+  const box = input.closest('.inp');
+  const msg = document.getElementById('inpMsg');
+  input.addEventListener('input', () => {
+    const v = input.value.trim();
+    box.classList.remove('ok','err');
+    if (!v) { msg.textContent = 'נדרשת כתובת עם @ ונקודה'; return; }
+    const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+    box.classList.add(ok ? 'ok' : 'err');
+    msg.textContent = ok ? 'נראה תקין' : 'חסר @ או נקודה';
+  });
+})();
