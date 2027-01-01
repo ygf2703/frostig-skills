@@ -1,0 +1,16 @@
+<!-- סולם צבע / color ramp -->
+<div class="f-ramp">
+  <div class="f-ramp-row"><span class="sw" style="--c:#040B18"></span><b>#040B18</b><em>בסיס · navy-950 · טקסט לבן 18.4:1</em></div>
+  <div class="f-ramp-row"><span class="sw" style="--c:#0B1D33"></span><b>#0B1D33</b><em>משטח · navy-800 · 15.1:1</em></div>
+  <div class="f-ramp-row"><span class="sw" style="--c:#102A46"></span><b>#102A46</b><em>משטח מורם · navy-700 · 12.2:1</em></div>
+  <div class="f-ramp-row"><span class="sw" style="--c:#82BEF2"></span><b>#82BEF2</b><em>תכלת · sky · 8.9:1</em></div>
+  <div class="f-ramp-row"><span class="sw" style="--c:#A9D6FA"></span><b>#A9D6FA</b><em>תכלת בהיר · sky-soft · 11.6:1</em></div>
+  <div class="f-ramp-row"><span class="sw" style="--c:#F2C744"></span><b>#F2C744</b><em>צהוב · אקסנט יחיד · 11.0:1</em></div>
+</div>
+
+/* CSS */
+.f-ramp{display:grid;gap:8px}
+.f-ramp-row{display:flex;align-items:center;gap:14px;padding:9px 12px;border:1px solid rgba(160,198,235,.14);background:rgba(130,190,242,.03)}
+.f-ramp-row .sw{width:40px;height:26px;border-radius:2px;background:var(--c);border:1px solid rgba(255,255,255,.14)}
+.f-ramp-row b{font-family:ui-monospace,monospace;font-size:12.5px;color:#DCEAF8;font-weight:500;direction:ltr}
+.f-ramp-row em{font-style:normal;font-size:12.5px;color:#8FA9C2;margin-inline-start:auto}
