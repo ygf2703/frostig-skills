@@ -1,0 +1,22 @@
+<!-- ערימת אווטארים / avatar stack -->
+<div class="av-row">
+  <div class="av-stack">
+    <span class="av" style="--i:0" title="דנה לוי"><b>דל</b><i class="on"></i></span>
+    <span class="av" style="--i:1" title="אורי גל"><b>אג</b><i class="on"></i></span>
+    <span class="av" style="--i:2" title="מעיין בר"><b>מב</b><i></i></span>
+    <span class="av" style="--i:3" title="נועם פרוסטיג"><b>נפ</b><i class="on"></i></span>
+    <span class="av more" style="--i:4">+3</span>
+  </div>
+  <span class="av-label">7 בפרויקט · 4 מחוברים</span>
+</div>
+
+/* CSS */
+.av-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.av-stack{display:flex;direction:rtl}
+.av{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#16395C;border:2px solid #071324;color:#DCEAF8;font-size:12px;font-weight:600;margin-inline-start:-10px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.av:first-child{margin-inline-start:0}
+.av:hover{transform:translateY(-3px);z-index:2}
+.av i{position:absolute;bottom:-1px;inset-inline-end:-1px;width:9px;height:9px;border-radius:50%;background:#5A708A;border:2px solid #071324}
+.av i.on{background:#82BEF2}
+.av.more{background:rgba(130,190,242,.14);color:#A9D6FA;font-size:11.5px}
+.av-label{font-size:12.5px;color:#6E86A0}
