@@ -1,0 +1,32 @@
+<!-- כפתור דיו / ink button -->
+<div class="ink-magnet"><button class="ink-btn" type="button"><span class="ink-fill"></span><span class="ink-label"><span>בואו נתחיל</span><span>יאללה, מתחילים</span></span></button></div>
+<p class="ink-hint">הזיזו את העכבר מעל הכפתור ולחצו</p>
+
+/* CSS */
+.ink-magnet{display:inline-block;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+.ink-btn{--mx:50%;--my:120%;position:relative;overflow:hidden;isolation:isolate;font-family:inherit;font-size:17px;font-weight:600;line-height:1;color:#DCEAF8;background:transparent;border:1px solid rgba(130,190,242,.5);padding:18px 42px;border-radius:2px;cursor:pointer;transition:color .38s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .4s}
+.ink-btn::before{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;z-index:2;background:linear-gradient(90deg,transparent,#F2C744,transparent);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ink-fill{position:absolute;inset:0;z-index:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#CFE9FF,#82BEF2 42%,#4E8FD4 88%);transform:scale(0);transform-origin:var(--mx) var(--my);transition:transform .62s cubic-bezier(.22,1,.36,1)}
+.ink-label{position:relative;z-index:1;display:block;height:1.3em;line-height:1.3em;overflow:hidden}
+.ink-label span{display:block;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+.ink-label span+span{position:absolute;inset-inline-start:0;top:100%;color:#04121F;font-weight:700}
+.ink-btn:hover,.ink-btn:focus-visible{border-color:#82BEF2;color:#04121F;box-shadow:0 18px 40px -22px rgba(130,190,242,.95)}
+.ink-btn:hover .ink-fill,.ink-btn:focus-visible .ink-fill{transform:scale(3.4)}
+.ink-btn:hover::before{transform:scaleX(1)}
+.ink-btn:hover .ink-label span{transform:translateY(-100%)}
+.ink-btn:active{box-shadow:inset 0 3px 12px rgba(4,18,31,.4),0 8px 22px -18px rgba(130,190,242,.9)}
+.ink-hint{margin:18px 0 0;font-size:12.5px;color:#6E86A0}
+
+/* JS */
+document.querySelectorAll('.ink-magnet').forEach(magnet => {
+  const btn = magnet.querySelector('.ink-btn');
+  magnet.addEventListener('pointermove', e => {
+    const r = btn.getBoundingClientRect();
+    btn.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    btn.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+    const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+    magnet.style.transform = `translate(${dx * 10}px, ${dy * 8}px)`;
+  });
+  magnet.addEventListener('pointerleave', () => { magnet.style.transform = ''; });
+});
