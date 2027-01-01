@@ -1,5 +1,5 @@
 {
-  "count": 175,
+  "count": 220,
   "skills": [
     {
       "name": "ab-test-read",
@@ -1050,9 +1050,279 @@
       "description": "Build or repair a spreadsheet with clean structure, working formulas and built-in checks, so the numbers can be trusted.",
       "category": "agents-docs",
       "path": "skills/xlsx-model-builder/SKILL.md"
+    },
+    {
+      "name": "ui-color-ramp",
+      "description": "color ramp for Hebrew RTL interfaces — סולם צבע. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on color ramp, סולם צבע, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/color-ramp/SKILL.md"
+    },
+    {
+      "name": "ui-type-scale",
+      "description": "type scale for Hebrew RTL interfaces — סולם טיפוגרפי. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on type scale, סולם טיפוגרפי, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/type-scale/SKILL.md"
+    },
+    {
+      "name": "ui-spacing",
+      "description": "spacing rhythm for Hebrew RTL interfaces — קצב מרווחים. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on spacing rhythm, קצב מרווחים, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/spacing/SKILL.md"
+    },
+    {
+      "name": "ui-radius",
+      "description": "radius rules for Hebrew RTL interfaces — רדיוס פינות. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on radius rules, רדיוס פינות, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/radius/SKILL.md"
+    },
+    {
+      "name": "ui-elevation",
+      "description": "elevation for Hebrew RTL interfaces — עומק והצללה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on elevation, עומק והצללה, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/elevation/SKILL.md"
+    },
+    {
+      "name": "ui-grid",
+      "description": "grid & layout for Hebrew RTL interfaces — רשת ופריסה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on grid & layout, רשת ופריסה, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/grid/SKILL.md"
+    },
+    {
+      "name": "ui-focus",
+      "description": "focus states for Hebrew RTL interfaces — מצב פוקוס. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on focus states, מצב פוקוס, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/focus/SKILL.md"
+    },
+    {
+      "name": "ui-bidi",
+      "description": "bidi & RTL text for Hebrew RTL interfaces — עברית ואנגלית באותה שורה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on bidi & RTL text, עברית ואנגלית באותה שורה, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/bidi/SKILL.md"
+    },
+    {
+      "name": "ui-theme",
+      "description": "theme tokens for Hebrew RTL interfaces — החלפת ערכת צבע. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on theme tokens, החלפת ערכת צבע, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/theme/SKILL.md"
+    },
+    {
+      "name": "ui-icons",
+      "description": "stroke icons for Hebrew RTL interfaces — אייקונים בקו. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on stroke icons, אייקונים בקו, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/icons/SKILL.md"
+    },
+    {
+      "name": "ui-motion-tokens",
+      "description": "motion tokens for Hebrew RTL interfaces — טוקני תנועה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on motion tokens, טוקני תנועה, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/motion-tokens/SKILL.md"
+    },
+    {
+      "name": "ui-contrast",
+      "description": "contrast check for Hebrew RTL interfaces — בדיקת ניגוד. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on contrast check, בדיקת ניגוד, UI, ממשק.",
+      "category": "ui/foundations",
+      "path": "ui/foundations/contrast/SKILL.md"
+    },
+    {
+      "name": "ui-ink-button",
+      "description": "ink button for Hebrew RTL interfaces — כפתור דיו. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on ink button, כפתור דיו, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/ink-button/SKILL.md"
+    },
+    {
+      "name": "ui-thread-progress",
+      "description": "thread progress for Hebrew RTL interfaces — קו התקדמות חוט. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on thread progress, קו התקדמות חוט, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/thread-progress/SKILL.md"
+    },
+    {
+      "name": "ui-segmented",
+      "description": "segmented control for Hebrew RTL interfaces — מתג מקטעים. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on segmented control, מתג מקטעים, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/segmented/SKILL.md"
+    },
+    {
+      "name": "ui-input-field",
+      "description": "input field for Hebrew RTL interfaces — שדה קלט. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on input field, שדה קלט, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/input-field/SKILL.md"
+    },
+    {
+      "name": "ui-select-menu",
+      "description": "select menu for Hebrew RTL interfaces — תפריט בחירה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on select menu, תפריט בחירה, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/select-menu/SKILL.md"
+    },
+    {
+      "name": "ui-toggle",
+      "description": "toggle switch for Hebrew RTL interfaces — מתג הפעלה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on toggle switch, מתג הפעלה, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/toggle/SKILL.md"
+    },
+    {
+      "name": "ui-chips",
+      "description": "filter chips for Hebrew RTL interfaces — צ׳יפים לסינון. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on filter chips, צ׳יפים לסינון, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/chips/SKILL.md"
+    },
+    {
+      "name": "ui-card-tile",
+      "description": "card tile for Hebrew RTL interfaces — כרטיס עם אופי. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on card tile, כרטיס עם אופי, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/card-tile/SKILL.md"
+    },
+    {
+      "name": "ui-table-dense",
+      "description": "dense table for Hebrew RTL interfaces — טבלה צפופה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on dense table, טבלה צפופה, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/table-dense/SKILL.md"
+    },
+    {
+      "name": "ui-modal-sheet",
+      "description": "modal & sheet for Hebrew RTL interfaces — חלונית וגיליון. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on modal & sheet, חלונית וגיליון, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/modal-sheet/SKILL.md"
+    },
+    {
+      "name": "ui-tooltip",
+      "description": "tooltip for Hebrew RTL interfaces — רמז צף. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on tooltip, רמז צף, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/tooltip/SKILL.md"
+    },
+    {
+      "name": "ui-tabs",
+      "description": "tabs with underline for Hebrew RTL interfaces — לשוניות עם קו. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on tabs with underline, לשוניות עם קו, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/tabs/SKILL.md"
+    },
+    {
+      "name": "ui-avatars",
+      "description": "avatar stack for Hebrew RTL interfaces — ערימת אווטארים. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on avatar stack, ערימת אווטארים, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/avatars/SKILL.md"
+    },
+    {
+      "name": "ui-pagination",
+      "description": "pagination for Hebrew RTL interfaces — ניווט עמודים. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on pagination, ניווט עמודים, UI, ממשק.",
+      "category": "ui/components",
+      "path": "ui/components/pagination/SKILL.md"
+    },
+    {
+      "name": "ui-drag-deck",
+      "description": "drag deck for Hebrew RTL interfaces — גרירת כרטיסים. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on drag deck, גרירת כרטיסים, UI, ממשק.",
+      "category": "ui/motion",
+      "path": "ui/motion/drag-deck/SKILL.md"
+    },
+    {
+      "name": "ui-curtain",
+      "description": "curtain transition for Hebrew RTL interfaces — מעבר דף וילון. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on curtain transition, מעבר דף וילון, UI, ממשק.",
+      "category": "ui/motion",
+      "path": "ui/motion/curtain/SKILL.md"
+    },
+    {
+      "name": "ui-stagger",
+      "description": "staggered list for Hebrew RTL interfaces — כניסה מדורגת. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on staggered list, כניסה מדורגת, UI, ממשק.",
+      "category": "ui/motion",
+      "path": "ui/motion/stagger/SKILL.md"
+    },
+    {
+      "name": "ui-digit-roll",
+      "description": "digit roll for Hebrew RTL interfaces — גלגלת ספרות. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on digit roll, גלגלת ספרות, UI, ממשק.",
+      "category": "ui/motion",
+      "path": "ui/motion/digit-roll/SKILL.md"
+    },
+    {
+      "name": "ui-skeleton",
+      "description": "skeleton shimmer for Hebrew RTL interfaces — שלד טעינה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on skeleton shimmer, שלד טעינה, UI, ממשק.",
+      "category": "ui/motion",
+      "path": "ui/motion/skeleton/SKILL.md"
+    },
+    {
+      "name": "ui-tilt-3d",
+      "description": "3D tilt for Hebrew RTL interfaces — הטיה תלת-ממדית. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on 3D tilt, הטיה תלת-ממדית, UI, ממשק.",
+      "category": "ui/motion",
+      "path": "ui/motion/tilt-3d/SKILL.md"
+    },
+    {
+      "name": "ui-masked-text",
+      "description": "masked text for Hebrew RTL interfaces — טקסט שעולה מהמסכה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on masked text, טקסט שעולה מהמסכה, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/masked-text/SKILL.md"
+    },
+    {
+      "name": "ui-gradient-fill",
+      "description": "gradient text fill for Hebrew RTL interfaces — מילוי גרדיאנט בטקסט. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on gradient text fill, מילוי גרדיאנט בטקסט, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/gradient-fill/SKILL.md"
+    },
+    {
+      "name": "ui-glass",
+      "description": "glass layer for Hebrew RTL interfaces — שכבה שקופה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on glass layer, שכבה שקופה, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/glass/SKILL.md"
+    },
+    {
+      "name": "ui-grain",
+      "description": "film grain for Hebrew RTL interfaces — גריין. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on film grain, גריין, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/grain/SKILL.md"
+    },
+    {
+      "name": "ui-spotlight",
+      "description": "cursor spotlight for Hebrew RTL interfaces — פנס עוקב. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on cursor spotlight, פנס עוקב, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/spotlight/SKILL.md"
+    },
+    {
+      "name": "ui-scramble",
+      "description": "text scramble for Hebrew RTL interfaces — פיענוח טקסט. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on text scramble, פיענוח טקסט, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/scramble/SKILL.md"
+    },
+    {
+      "name": "ui-underline",
+      "description": "underline draw for Hebrew RTL interfaces — קו שנמשך. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on underline draw, קו שנמשך, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/underline/SKILL.md"
+    },
+    {
+      "name": "ui-image-reveal",
+      "description": "clip reveal for Hebrew RTL interfaces — חשיפת תמונה. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on clip reveal, חשיפת תמונה, UI, ממשק.",
+      "category": "ui/effects",
+      "path": "ui/effects/image-reveal/SKILL.md"
+    },
+    {
+      "name": "ui-run-board",
+      "description": "run board for Hebrew RTL interfaces — לוח הרצות. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on run board, לוח הרצות, UI, ממשק.",
+      "category": "ui/automation",
+      "path": "ui/automation/run-board/SKILL.md"
+    },
+    {
+      "name": "ui-queue-timeline",
+      "description": "queue timeline for Hebrew RTL interfaces — ציר תור. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on queue timeline, ציר תור, UI, ממשק.",
+      "category": "ui/automation",
+      "path": "ui/automation/queue-timeline/SKILL.md"
+    },
+    {
+      "name": "ui-log-stream",
+      "description": "log stream for Hebrew RTL interfaces — זרם לוג. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on log stream, זרם לוג, UI, ממשק.",
+      "category": "ui/automation",
+      "path": "ui/automation/log-stream/SKILL.md"
+    },
+    {
+      "name": "ui-approval-gate",
+      "description": "approval gate for Hebrew RTL interfaces — שער אישור. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on approval gate, שער אישור, UI, ממשק.",
+      "category": "ui/automation",
+      "path": "ui/automation/approval-gate/SKILL.md"
+    },
+    {
+      "name": "ui-empty-state",
+      "description": "empty state for Hebrew RTL interfaces — מסך ריק עם אופי. Use when building or reviewing a screen that needs this element and must not look like a generic AI-generated interface. Triggers on empty state, מסך ריק עם אופי, UI, ממשק.",
+      "category": "ui/automation",
+      "path": "ui/automation/empty-state/SKILL.md"
     }
   ],
-  "agents_count": 30,
+  "agents_count": 31,
   "agents": [
     {
       "name": "ai-lecturer-assistant",
@@ -1233,6 +1503,12 @@
       "description": "יועץ סטארטאפ — אימות רעיון, מודל עסקי, מצגת משקיעים וניסויי תמחור.",
       "category": "entrepreneurship",
       "path": "agents/startup-advisor.md"
+    },
+    {
+      "name": "ui-gatekeeper",
+      "description": "שומר הסף — סוכן שפוסל מסך שנראה כמו תבנית AI ובודק כל פריט UI לפני כניסה לספרייה",
+      "category": "ui",
+      "path": "ui/gatekeeper/SKILL.md"
     }
   ]
 }
