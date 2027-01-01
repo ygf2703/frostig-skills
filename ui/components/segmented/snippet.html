@@ -1,0 +1,29 @@
+<!-- מתג מקטעים / segmented control -->
+<div class="seg" id="segDemo" role="tablist" aria-label="תצוגה">
+  <span class="seg-ind"></span>
+  <button class="seg-item on" role="tab" aria-selected="true" type="button">יום</button>
+  <button class="seg-item" role="tab" aria-selected="false" type="button">שבוע</button>
+  <button class="seg-item" role="tab" aria-selected="false" type="button">חודש</button>
+</div>
+<p class="seg-out" id="segOut">מציג: יום</p>
+
+/* CSS */
+.seg{position:relative;display:inline-flex;padding:4px;background:rgba(130,190,242,.07);border:1px solid rgba(160,198,235,.16);border-radius:2px}
+.seg-ind{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px) / 3);background:#A9D6FA;border-radius:1px;transition:inset-inline-start .32s cubic-bezier(.22,1,.36,1)}
+.seg-item{position:relative;z-index:1;font-family:inherit;font-size:13.5px;font-weight:600;color:#9FB4CB;background:none;border:0;padding:8px 22px;cursor:pointer;transition:color .28s}
+.seg-item.on{color:#04121F}
+.seg-out{margin:14px 0 0;font-size:12.5px;color:#6E86A0}
+
+/* JS */
+(function(){
+  const seg = document.getElementById('segDemo');
+  const ind = seg.querySelector('.seg-ind');
+  const items = [...seg.querySelectorAll('.seg-item')];
+  const out = document.getElementById('segOut');
+  items.forEach((b, i) => b.addEventListener('click', () => {
+    items.forEach(x => { x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+    b.classList.add('on'); b.setAttribute('aria-selected','true');
+    ind.style.insetInlineStart = `calc(4px + (100% - 8px) / 3 * ${i})`;
+    out.textContent = 'מציג: ' + b.textContent;
+  }));
+})();
