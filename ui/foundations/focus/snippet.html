@@ -1,0 +1,16 @@
+<!-- מצב פוקוס / focus states -->
+<div class="f-focus">
+  <button class="ff-btn" type="button">כפתור</button>
+  <input class="ff-input" type="text" placeholder="שדה טקסט" aria-label="שדה לדוגמה">
+  <a class="ff-link" href="#i-focus" onclick="return false">קישור</a>
+  <p class="ff-hint">לוחצים Tab ומתקדמים בין השלושה</p>
+</div>
+
+/* CSS */
+.f-focus{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ff-btn,.ff-input,.ff-link{font-family:inherit;font-size:14px;color:#DCEAF8;background:rgba(130,190,242,.08);border:1px solid rgba(160,198,235,.24);padding:10px 18px;border-radius:2px}
+.ff-input{min-width:180px;background:rgba(4,11,24,.6)}
+.ff-link{text-decoration:none;border-color:transparent;border-bottom-color:rgba(130,190,242,.4)}
+.ff-btn:focus,.ff-input:focus,.ff-link:focus{outline:none}
+.ff-btn:focus-visible,.ff-input:focus-visible,.ff-link:focus-visible{outline:2px solid #A9D6FA;outline-offset:3px;box-shadow:0 0 0 6px rgba(130,190,242,.14)}
+.ff-hint{flex:1 0 100%;margin:6px 0 0;font-size:12px;color:#6E86A0}
