@@ -1,6 +1,6 @@
 # Frostig Skills — ספריית הסקילים והסוכנים של Frostig
 
-![Skills](https://img.shields.io/badge/skills-175-blue) ![Agents](https://img.shields.io/badge/agents-30-yellow) ![Prompts](https://img.shields.io/badge/prompts-80-blue) ![Workflows](https://img.shields.io/badge/workflows-16-yellow) ![Packs](https://img.shields.io/badge/profession%20packs-8-blue) ![Templates](https://img.shields.io/badge/templates-12-yellow) ![MCP](https://img.shields.io/badge/MCP%20servers-18-blue) ![Languages](https://img.shields.io/badge/languages-Hebrew%20%7C%20English%20%7C%20Russian%20%7C%20Spanish%20%7C%20French-yellow)
+![Skills](https://img.shields.io/badge/skills-175-blue) ![Agents](https://img.shields.io/badge/agents-30-yellow) ![Prompts](https://img.shields.io/badge/prompts-80-blue) ![Workflows](https://img.shields.io/badge/workflows-16-yellow) ![Packs](https://img.shields.io/badge/profession%20packs-8-blue) ![Templates](https://img.shields.io/badge/templates-12-yellow) ![MCP](https://img.shields.io/badge/MCP%20servers-18-blue) ![Languages](https://img.shields.io/badge/languages-Hebrew%20%7C%20English%20%7C%20Russian%20%7C%20Spanish%20%7C%20French-yellow) ![UI](https://img.shields.io/badge/UI%20items-46-blue)
 
 **175 סקילים, 30 סוכנים, 80 פרומפטים, 16 תהליכי עבודה, 8 חבילות מקצוע, 12 תבניות, 8 דפי עזר ו־18 שרתי MCP** — הכול בעברית, אנגלית, רוסית, ספרדית וצרפתית, בפורמט Agent Skills פתוח (`SKILL.md`), מאת נעם פרוסטיג, Frostig Knowledge Transfer.
 הספרייה מאחדת את ספריות האתר של נעם (frostig.co.il — סקילים וסוכנים) עם סקילים וסוכנים מהעבודה בפועל, ומקיפה את כל תחומי העבודה עם AI.
@@ -13,6 +13,7 @@
 |---|---|---|
 | [`skills/`](skills/) | סקילים בפורמט פתוח, מקוטלגים לפי נושאים | 175 |
 | [`agents/`](agents/) | סוכנים מוכנים עם תפקיד, אישיות וסקילים מומלצים | 30 |
+| [`ui/`](ui/README.md) | סקשן ממשקים: לכל פריט דמו חי, קוד להעתקה וקובץ סקיל — [העמוד החי](ui/index.html) | 46 |
 | [`prompts/`](prompts/README.md) | פרומפטים מוכנים להעתקה בעברית + אנגלית, 8 קטגוריות | 80 |
 | [`workflows/`](workflows/README.md) | תהליכי עבודה מקצה לקצה עם שלבים ונקודות אישור | 16 |
 | [`packs/`](packs/README.md) | חבילות לפי מקצוע: מרצה, יזם, מפתח, משווק, מנהל, מורה, עצמאי, עמותה | 8 |
@@ -56,12 +57,30 @@
 | משאבי אנוש וגיוס | 4 | [hr-recruiter](agents/hr-recruiter.md) |
 | חינוך והדרכה | 13 | [educator](agents/educator.md), [ai-lecturer-assistant](agents/ai-lecturer-assistant.md) |
 | עיצוב ומדיה | 30 | [brand-book-designer](agents/brand-book-designer.md), [promo-media-producer](agents/promo-media-producer.md), [music-release-manager](agents/music-release-manager.md) |
+| ממשק ועיצוב מסכים | 46 | [ui-gatekeeper](ui/gatekeeper/SKILL.md) |
 | פרודוקטיביות, אימייל ויומן | 13 | [bookkeeping-manager](agents/bookkeeping-manager.md), [customer-service-manager](agents/customer-service-manager.md), [office-manager](agents/office-manager.md), [project-manager](agents/project-manager.md) |
 | אבטחת מידע | 4 | [security-analyst](agents/security-analyst.md) |
 | שירות לקוחות | 3 | [bookkeeping-manager](agents/bookkeeping-manager.md), [customer-service-manager](agents/customer-service-manager.md), [office-manager](agents/office-manager.md), [project-manager](agents/project-manager.md) |
 | יזמות ועסקים | 10 | [startup-advisor](agents/startup-advisor.md) |
 | אישי ובית | 4 | [personal-assistant](agents/personal-assistant.md) |
 | משחקים וחנויות | 8 | [game-studio-agent](agents/game-studio-agent.md), [play-store-publisher](agents/play-store-publisher.md) |
+
+## סקשן UI — ספריית ממשקים (46 פריטים)
+
+סקשן שלם שעוסק רק בממשק: איך דברים נראים ומרגישים. לכל פריט יש דמו חי שעובד בדפדפן, קוד מלא להעתקה (HTML + CSS + JS, בלי תלויות) וקובץ `SKILL.md` שאומר מתי להשתמש בו ומתי לא.
+
+**[פתיחת העמוד החי](ui/index.html)** · **[README של הסקשן](ui/README.md)** — קובץ אחד, בלי התקנה ובלי אינטרנט.
+
+| קטגוריה | פריטים | מה בפנים |
+|---|---|---|
+| [יסודות](ui/foundations/) | 12 | סולם צבע, סולם טיפוגרפי, קצב מרווחים, רדיוס, עומק, רשת, פוקוס, עברית ואנגלית באותה שורה, ערכת צבע, אייקונים, טוקני תנועה, ניגוד |
+| [רכיבים](ui/components/) | 14 | כפתור דיו, קו התקדמות, מקטעים, שדה קלט, תפריט, מתג, צ׳יפים, כרטיס, טבלה, חלונית, רמז, לשוניות, אווטארים, ניווט עמודים |
+| [תנועה](ui/motion/) | 6 | גרירת כרטיסים, מעבר דף וילון, כניסה מדורגת, גלגלת ספרות, שלד טעינה, הטיה תלת־ממדית |
+| [אפקטים](ui/effects/) | 8 | מסכת טקסט, מילוי גרדיאנט, שכבה שקופה, גריין, פנס עוקב, פיענוח טקסט, קו נמשך, חשיפת תמונה |
+| [מסכי אוטומציה](ui/automation/) | 5 | לוח הרצות, ציר תור, זרם לוג, שער אישור, מסך ריק |
+| [שומר הסף](ui/gatekeeper/) | 1 | סוכן שבודק כל פריט לפני שהוא נכנס לספרייה: לא מעצב — פוסל ואומר מה לתקן |
+
+כללים: עברית RTL מלאה, פלטה סגורה (נייבי, תכלת, צהוב — בלי אדום), פונט Assistant, רדיוס 2px, פוקוס נראה, `prefers-reduced-motion`, ובלי שום תלות חיצונית. הקוד נכתב מאפס עבור הסקשן.
 
 ## קטלוג סקילים לפי נושאים
 
@@ -609,6 +628,6 @@
 
 ## English
 
-**Frostig Skills** — 175 skills and 30 agents in the open Agent Skills format, by Noam Frostig, Frostig Knowledge Transfer.
+**Frostig Skills** — 175 skills, 30 agents and a 46-item [UI section](ui/README.md) in the open Agent Skills format, by Noam Frostig, Frostig Knowledge Transfer.
 Combines the frostig.co.il skills and agents libraries with skills distilled from real production work, covering every area of working with AI: writing, research, code, data, marketing, sales, operations, finance, legal, HR, education, design and media, productivity, security, customer service, entrepreneurship, personal life, and store games.
 Install: copy from `skills/` into your agent's skills directory and from `agents/` into its agents directory, or paste any file into a chat agent. Machine index: `adapters/index.json`.
