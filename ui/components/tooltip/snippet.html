@@ -1,0 +1,12 @@
+<!-- רמז צף / tooltip -->
+<span class="tip-wrap">
+  <button class="tip-target" type="button" aria-describedby="tip1">מה זה שומר סף?</button>
+  <span class="tip" role="tooltip" id="tip1">סוכן שבודק כל מסך לפני שהוא נכנס לספרייה, ופוסל מה שנראה גנרי.</span>
+</span>
+
+/* CSS */
+.tip-wrap{position:relative;display:inline-block}
+.tip-target{font-family:inherit;font-size:14px;color:#DCEAF8;background:none;border:0;border-bottom:1px dashed rgba(130,190,242,.5);padding:2px 0;cursor:help}
+.tip{position:absolute;bottom:calc(100% + 12px);inset-inline-start:50%;transform:translate(50%,4px);width:240px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#DCEAF8;background:#102A46;border:1px solid rgba(130,190,242,.3);box-shadow:0 18px 30px -18px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:.22s cubic-bezier(.22,1,.36,1);transition-delay:0s}
+.tip::after{content:"";position:absolute;top:100%;inset-inline-start:50%;transform:translateX(50%);border:6px solid transparent;border-top-color:#102A46}
+.tip-wrap:hover .tip,.tip-target:focus-visible + .tip{opacity:1;transform:translate(50%,0);transition-delay:.3s}
