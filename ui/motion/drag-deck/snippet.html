@@ -1,0 +1,75 @@
+<!-- גרירת כרטיסים / drag deck -->
+<ul class="deck" id="deckDemo">
+  <li class="dcard"><span class="idx">01</span><span class="ttl">כרטיס לקוח</span><span class="hint">גררו אותי</span></li>
+  <li class="dcard"><span class="idx">02</span><span class="ttl">הצעת מחיר</span><span class="hint">גררו אותי</span></li>
+  <li class="dcard"><span class="idx">03</span><span class="ttl">חשבונית</span><span class="hint">גררו אותי</span></li>
+  <li class="dcard"><span class="idx">04</span><span class="ttl">חוזה</span><span class="hint">גררו אותי</span></li>
+  <li class="dcard"><span class="idx">05</span><span class="ttl">פנייה</span><span class="hint">גררו אותי</span></li>
+</ul>
+<p class="deck-note">גררו כרטיס ימינה או שמאלה — הסדר מתעדכן והמספור איתו</p>
+
+/* CSS */
+.deck{list-style:none;margin:0;padding:14px 2px;display:flex;gap:12px;user-select:none}
+.dcard{position:relative;flex:0 0 auto;width:clamp(108px,19vw,142px);height:134px;border:1px solid rgba(160,198,235,.16);padding:14px 13px;cursor:grab;background:linear-gradient(165deg,rgba(22,57,92,.9),rgba(9,24,42,.95));display:flex;flex-direction:column;justify-content:space-between;will-change:transform;transition:border-color .3s,box-shadow .3s;touch-action:none}
+.dcard::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;opacity:0;background:linear-gradient(90deg,transparent,rgba(130,190,242,.65),transparent);transition:opacity .3s}
+.dcard:hover::before{opacity:1}
+.dcard .idx{font-size:10.5px;letter-spacing:1.2px;color:#82BEF2}
+.dcard .ttl{font-size:13.5px;font-weight:600;line-height:1.32;color:#DCEAF8}
+.dcard .hint{font-size:10px;color:#6E86A0}
+.dcard.dragging{cursor:grabbing;z-index:6;border-color:#82BEF2;box-shadow:0 26px 44px -24px rgba(0,0,0,.95),0 0 0 1px rgba(130,190,242,.55)}
+.dcard.landed{animation:land .42s ease}
+@keyframes land{0%{box-shadow:0 0 0 1px rgba(242,199,68,.9)}100%{box-shadow:none}}
+.deck-note{margin:6px 0 0;font-size:12.5px;color:#6E86A0}
+
+/* JS */
+(function(){
+  const deck = document.getElementById('deckDemo');
+  let drag = null;
+  const renumber = () => [...deck.children].forEach((c,i) => {
+    c.querySelector('.idx').textContent = String(i+1).padStart(2,'0');
+  });
+  function drop(card, x, y){
+    const others = [...deck.querySelectorAll('.dcard')].filter(c => c !== card);
+    const first = new Map(others.map(c => [c, c.getBoundingClientRect()]));
+    let target = null, best = Infinity;
+    others.forEach(c => {
+      const r = first.get(c);
+      const d = Math.hypot(r.left + r.width/2 - x, r.top + r.height/2 - y);
+      if (d < best) { best = d; target = c; }
+    });
+    if (!target) deck.appendChild(card);
+    else if (x > first.get(target).left + first.get(target).width/2) deck.insertBefore(card, target);
+    else deck.insertBefore(card, target.nextSibling);
+    others.forEach(c => {
+      const f = first.get(c), l = c.getBoundingClientRect();
+      const dx = f.left - l.left, dy = f.top - l.top;
+      if (dx || dy) c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+    card.classList.add('landed');
+    setTimeout(() => card.classList.remove('landed'), 450);
+    renumber();
+  }
+  deck.addEventListener('pointerdown', e => {
+    const card = e.target.closest('.dcard');
+    if (!card) return;
+    drag = { card, sx: e.clientX, sy: e.clientY, lx: e.clientX, x: e.clientX, y: e.clientY, moved: false };
+    card.classList.add('dragging');
+    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  deck.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.moved = true;
+    const vx = e.clientX - drag.lx;
+    drag.lx = e.clientX; drag.x = e.clientX; drag.y = e.clientY;
+    drag.card.style.transform = `translate(${dx}px,${dy*.25}px) rotate(${Math.max(-6,Math.min(6,vx*.7))}deg)`;
+  });
+  deck.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const { card, moved, x, y } = drag;
+    drag = null;
+    card.style.transform = '';
+    card.classList.remove('dragging');
+    if (moved) drop(card, x, y);
+  });
+})();
