@@ -1,0 +1,25 @@
+<!-- החלפת ערכת צבע / theme tokens -->
+<div class="f-theme" id="themeDemo">
+  <div class="th-panel">
+    <b>פאנל דוגמה</b>
+    <p>טקסט משני בתוך פאנל.</p>
+    <span class="th-btn">כפתור</span>
+  </div>
+  <button class="mini" type="button" id="themeToggle">עבור לערכה בהירה</button>
+</div>
+
+/* CSS */
+.f-theme{--bg:#071324;--panel:#0B1D33;--line:rgba(160,198,235,.18);--fg:#E7EFF8;--muted:#9FB4CB;--accent:#A9D6FA;display:grid;gap:14px;padding:18px;background:var(--bg);border:1px solid rgba(160,198,235,.14);transition:background .35s}
+.f-theme.light{--bg:#F2F5F9;--panel:#FFFFFF;--line:rgba(10,24,48,.14);--fg:#0A1830;--muted:#4A6178;--accent:#0A1830}
+.th-panel{padding:18px;background:var(--panel);border:1px solid var(--line);display:grid;gap:8px;transition:.35s}
+.th-panel b{color:var(--fg);font-size:15px}
+.th-panel p{margin:0;color:var(--muted);font-size:13px}
+.th-btn{justify-self:start;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--bg);background:var(--accent);padding:7px 14px;border-radius:2px}
+
+/* JS */
+const th = document.getElementById('themeToggle');
+th.addEventListener('click', () => {
+  const box = th.closest('.f-theme');
+  box.classList.toggle('light');
+  th.textContent = box.classList.contains('light') ? 'חזרה לנייבי' : 'עבור לערכה בהירה';
+});
