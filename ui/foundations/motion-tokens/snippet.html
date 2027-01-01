@@ -1,0 +1,27 @@
+<!-- טוקני תנועה / motion tokens -->
+<div class="f-motion">
+  <div class="mo-row"><span class="mo-k">120ms · micro</span><span class="mo-track"><i style="--d:120ms"></i></span><button class="mini mo-play" data-d="120ms" type="button">הפעל</button></div>
+  <div class="mo-row"><span class="mo-k">200ms · state</span><span class="mo-track"><i style="--d:200ms"></i></span><button class="mini mo-play" data-d="200ms" type="button">הפעל</button></div>
+  <div class="mo-row"><span class="mo-k">320ms · layout</span><span class="mo-track"><i style="--d:320ms"></i></span><button class="mini mo-play" data-d="320ms" type="button">הפעל</button></div>
+  <div class="mo-row"><span class="mo-k">600ms · page</span><span class="mo-track"><i style="--d:600ms"></i></span><button class="mini mo-play" data-d="600ms" type="button">הפעל</button></div>
+</div>
+
+/* CSS */
+.f-motion{display:grid;gap:10px}
+.mo-row{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:14px}
+.mo-k{font-family:ui-monospace,monospace;font-size:11.5px;color:#6E86A0;direction:ltr}
+.mo-track{position:relative;height:2px;background:rgba(160,198,235,.16)}
+.mo-track i{position:absolute;top:50%;inset-inline-start:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#A9D6FA;box-shadow:0 0 12px rgba(130,190,242,.8)}
+.mo-track i.run{animation:moRun var(--d) cubic-bezier(.22,1,.36,1) both}
+@keyframes moRun{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 10px)}}
+@media (max-width:560px){.mo-row{grid-template-columns:1fr auto;gap:8px}.mo-k{grid-column:1/-1}}
+
+/* JS */
+document.querySelectorAll('.mo-play').forEach(b => {
+  b.addEventListener('click', () => {
+    const dot = b.closest('.mo-row').querySelector('.mo-track i');
+    dot.classList.remove('run');
+    void dot.offsetWidth;
+    dot.classList.add('run');
+  });
+});
