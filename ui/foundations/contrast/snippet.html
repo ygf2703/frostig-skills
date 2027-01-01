@@ -1,0 +1,45 @@
+<!-- בדיקת ניגוד / contrast check -->
+<div class="f-contrast">
+  <div class="co-swatches">
+    <button class="co-sw" data-c="#E7EFF8" style="--c:#E7EFF8" type="button"></button>
+    <button class="co-sw" data-c="#9FB4CB" style="--c:#9FB4CB" type="button"></button>
+    <button class="co-sw" data-c="#82BEF2" style="--c:#82BEF2" type="button"></button>
+    <button class="co-sw" data-c="#F2C744" style="--c:#F2C744" type="button"></button>
+    <button class="co-sw" data-c="#6E86A0" style="--c:#6E86A0" type="button"></button>
+  </div>
+  <div class="co-preview" id="coPreview" style="color:#E7EFF8">טקסט לדוגמה על נייבי</div>
+  <div class="co-read"><b id="coRatio">18.4:1</b><span id="coVerdict">עובר AA ו-AAA</span></div>
+</div>
+
+/* CSS */
+.f-contrast{display:grid;gap:12px}
+.co-swatches{display:flex;gap:8px}
+.co-sw{width:44px;height:32px;border:1px solid rgba(255,255,255,.2);background:var(--c);border-radius:2px;cursor:pointer}
+.co-sw.on{outline:2px solid #A9D6FA;outline-offset:3px}
+.co-preview{padding:16px;background:#071324;border:1px solid rgba(160,198,235,.14);font-size:16px}
+.co-read{display:flex;align-items:baseline;gap:12px}
+.co-read b{font-family:ui-monospace,monospace;font-size:15px;color:#A9D6FA;direction:ltr}
+.co-read span{font-size:12.5px;color:#9FB4CB}
+
+/* JS */
+const BG = [7,19,36];
+const lum = ([r,g,b]) => {
+  const f = v => { v /= 255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); };
+  return .2126*f(r) + .7152*f(g) + .0722*f(b);
+};
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const ratio = (a,b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05); };
+document.querySelectorAll('.co-sw').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.co-sw').forEach(s => s.classList.remove('on'));
+    sw.classList.add('on');
+    const c = sw.dataset.c;
+    const r = ratio(hex2rgb(c), BG);
+    const prev = document.getElementById('coPreview');
+    prev.style.color = c;
+    document.getElementById('coRatio').textContent = r.toFixed(1) + ':1';
+    document.getElementById('coVerdict').textContent =
+      r >= 7 ? 'עובר AA ו-AAA' : r >= 4.5 ? 'עובר AA' : r >= 3 ? 'רק לטקסט גדול' : 'נכשל — לא לשימוש';
+  });
+});
+document.querySelector('.co-sw').click();
