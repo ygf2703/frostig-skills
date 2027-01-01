@@ -1,0 +1,36 @@
+<!-- שומר הסף / gatekeeper agent -->
+<div class="gk">
+  <div class="gk-col no">
+    <h3>נפסל מיד</h3>
+    <ul>
+      <li>גרדיאנט סגול־כחול כברירת מחדל</li>
+      <li>16px רדיוס על כל אלמנט</li>
+      <li>אימוג׳י בתור אייקון</li>
+      <li>שלושה כרטיסים במרכז עם צל רך</li>
+      <li>hover שמזיז 2px וזה כל האינטראקציה</li>
+      <li>טיפוגרפיה בגודל אחד בכל המסך</li>
+    </ul>
+  </div>
+  <div class="gk-col ok">
+    <h3>מה נשאר</h3>
+    <ul>
+      <li>ניגוד טיפוגרפי עם קצב</li>
+      <li>צורה חתוכה או שבורה בכוונה</li>
+      <li>תנועה שמסבירה משהו</li>
+      <li>אקסנט צבע אחד בלבד</li>
+      <li>RTL שנבדק בפועל</li>
+      <li>פעולה אחת ברורה בכל מסך</li>
+    </ul>
+  </div>
+</div>
+
+/* CSS */
+.gk{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.gk-col h3{margin:0 0 10px;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600}
+.gk-col.no h3{color:#8FA9C2}
+.gk-col.ok h3{color:#F2C744}
+.gk-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gk-col li{font-size:14px;color:#C6D7E7;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.gk-col li::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-top:8px;background:#6E86A0;transform:rotate(45deg)}
+.gk-col.ok li::before{background:#F2C744}
+@media (max-width:640px){.gk{grid-template-columns:1fr}}
