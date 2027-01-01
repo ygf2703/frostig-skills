@@ -1,0 +1,29 @@
+<!-- ציר תור / queue timeline -->
+<div class="qt">
+  <div class="qt-track">
+    <span class="qt-seg done" style="--w:22%"><b>קליטה</b><i>0:04</i></span>
+    <span class="qt-seg done" style="--w:34%"><b>עיבוד</b><i>0:12</i></span>
+    <span class="qt-seg run" style="--w:26%"><b>בדיקה</b><i>0:09</i></span>
+    <span class="qt-seg wait" style="--w:18%"><b>שליחה</b><i>—</i></span>
+  </div>
+  <div class="qt-legend"><span class="lg done"></span>הושלם<span class="lg run"></span>רץ<span class="lg wait"></span>ממתין</div>
+</div>
+
+/* CSS */
+.qt{display:grid;gap:14px}
+.qt-track{display:flex;height:64px;border:1px solid rgba(160,198,235,.16);overflow:hidden}
+.qt-seg{flex:0 0 var(--w);position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 12px;border-inline-start:1px solid rgba(4,11,24,.6)}
+.qt-seg:first-child{border-inline-start:0}
+.qt-seg b{font-size:12px;font-weight:600}
+.qt-seg i{font-style:normal;font-family:ui-monospace,monospace;font-size:10.5px;opacity:.7}
+.qt-seg.done{background:rgba(78,143,212,.35);color:#DCEAF8}
+.qt-seg.run{background:linear-gradient(90deg,rgba(130,190,242,.45),rgba(130,190,242,.25));color:#fff;overflow:hidden}
+.qt-seg.run::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);animation:qtSweep 1.8s linear infinite}
+@keyframes qtSweep{to{transform:translateX(100%)}}
+.qt-seg.wait{background:rgba(160,198,235,.06);color:#7E96AF}
+.qt-legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#6E86A0}
+.qt-legend .lg{width:9px;height:9px;border-radius:1px;display:inline-block;margin-inline-start:10px}
+.qt-legend .lg.done{background:rgba(78,143,212,.8);margin-inline-start:0}
+.qt-legend .lg.run{background:#82BEF2}
+.qt-legend .lg.wait{background:rgba(160,198,235,.25)}
+@media (max-width:560px){.qt-track{height:auto;flex-direction:column}.qt-seg{flex:0 0 auto;padding:10px 12px;border-inline-start:0;border-top:1px solid rgba(4,11,24,.6)}}
