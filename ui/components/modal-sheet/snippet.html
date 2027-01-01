@@ -1,0 +1,34 @@
+<!-- חלונית וגיליון / modal & sheet -->
+<button class="mini" type="button" id="sheetOpen">פתחו חלונית</button>
+<div class="sheet-bd" id="sheetBd">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="אישור שליחה">
+    <h4>לשלוח את הדוח?</h4>
+    <p>הדוח יישלח ל-3 לקוחות ויישמר בתיקייה. אפשר לבטל עד השליחה.</p>
+    <div class="sheet-actions">
+      <button class="mini" type="button" id="sheetClose">ביטול</button>
+      <button class="btn-primary" type="button" id="sheetOk">שליחה</button>
+    </div>
+  </div>
+</div>
+
+/* CSS */
+.sheet-bd{position:fixed;inset:0;z-index:90;display:grid;place-items:end center;background:rgba(4,11,24,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .28s}
+.sheet-bd.open{opacity:1;pointer-events:auto}
+.sheet{width:min(480px,calc(100% - 32px));margin:0 0 24px;padding:26px;background:#0B1D33;border:1px solid rgba(130,190,242,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.95);transform:translateY(18px);transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.sheet-bd.open .sheet{transform:none}
+.sheet h4{margin:0 0 8px;font-size:19px}
+.sheet p{margin:0 0 20px;font-size:13.5px;color:#9FB4CB;line-height:1.6}
+.sheet-actions{display:flex;gap:10px;justify-content:flex-start}
+.btn-primary{font-family:inherit;font-size:13px;font-weight:600;color:#04121F;background:#A9D6FA;border:0;padding:9px 18px;border-radius:2px;cursor:pointer}
+
+/* JS */
+(function(){
+  const bd = document.getElementById('sheetBd');
+  const openBtn = document.getElementById('sheetOpen');
+  const close = () => { bd.classList.remove('open'); openBtn.focus(); };
+  openBtn.addEventListener('click', () => { bd.classList.add('open'); bd.querySelector('#sheetOk').focus(); });
+  document.getElementById('sheetClose').addEventListener('click', close);
+  document.getElementById('sheetOk').addEventListener('click', close);
+  bd.addEventListener('click', e => { if (e.target === bd) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bd.classList.contains('open')) close(); });
+})();
