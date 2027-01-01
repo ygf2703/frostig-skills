@@ -1,0 +1,49 @@
+<!-- זרם לוג / log stream -->
+<div class="ls">
+  <div class="ls-head"><span>agent · mail-scan</span><span class="ls-dot"></span></div>
+  <div class="ls-body" id="lsBody"></div>
+  <div class="ls-foot"><button class="mini" type="button" id="lsBtn">הרצה</button></div>
+</div>
+
+/* CSS */
+.ls{border:1px solid rgba(160,198,235,.16);background:#050E1C;display:grid}
+.ls-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid rgba(160,198,235,.14);font-family:ui-monospace,monospace;font-size:11px;color:#6E86A0;direction:ltr}
+.ls-dot{width:7px;height:7px;border-radius:50%;background:#82BEF2;animation:rbPulse 1.8s infinite}
+.ls-body{height:170px;overflow:hidden;padding:10px 14px;font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.9;direction:ltr;text-align:left}
+.ls-line{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:lsIn .3s ease both}
+.ls-line b{color:#4E8FD4;font-weight:400}
+.ls-line.ok{color:#A9D6FA}
+.ls-line.warn{color:#F2C744}
+.ls-line.dim{color:#5A708A}
+@keyframes lsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ls-foot{padding:8px 14px;border-top:1px solid rgba(160,198,235,.14);display:flex;justify-content:flex-start}
+
+/* JS */
+(function(){
+  const body = document.getElementById('lsBody');
+  const LINES = [
+    ['dim','10:42:01  start   mail-scan v3'],
+    ['','10:42:02  fetch   74 threads'],
+    ['','10:42:03  filter  invoice · receipt'],
+    ['ok','10:42:04  match   12 invoices to folders'],
+    ['warn','10:42:05  skip    3 mails need approval'],
+    ['ok','10:42:06  done    filed 9 · queued 3']
+  ];
+  let i = 0, timer = null;
+  function push(){
+    if (i >= LINES.length) { clearInterval(timer); timer = null; i = 0; return; }
+    const [cls, text] = LINES[i++];
+    const line = document.createElement('span');
+    line.className = 'ls-line ' + cls;
+    line.innerHTML = `<b>›</b> ${text}`;
+    body.appendChild(line);
+    if (body.children.length > 8) body.removeChild(body.firstChild);
+  }
+  document.getElementById('lsBtn').addEventListener('click', () => {
+    if (timer) return;
+    body.innerHTML = ''; i = 0;
+    push();
+    timer = setInterval(push, 420);
+  });
+  push();
+})();
