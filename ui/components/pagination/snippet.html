@@ -1,0 +1,33 @@
+<!-- ניווט עמודים / pagination -->
+<div class="pg-row">
+  <button class="pg-btn" type="button" id="pgPrev">הקודם</button>
+  <div class="pg-dots" id="pgDots">
+    <button class="pg-dot on" type="button" aria-label="עמוד 1"></button>
+    <button class="pg-dot" type="button" aria-label="עמוד 2"></button>
+    <button class="pg-dot" type="button" aria-label="עמוד 3"></button>
+    <button class="pg-dot" type="button" aria-label="עמוד 4"></button>
+    <button class="pg-dot" type="button" aria-label="עמוד 5"></button>
+  </div>
+  <button class="pg-btn" type="button" id="pgNext">הבא</button>
+  <span class="pg-count" id="pgCount">1 / 5</span>
+</div>
+
+/* CSS */
+.pg-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pg-dots{display:flex;align-items:center;gap:8px}
+.pg-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(160,198,235,.3);cursor:pointer;transition:.32s cubic-bezier(.22,1,.36,1)}
+.pg-dot.on{width:26px;background:#A9D6FA;box-shadow:0 0 14px rgba(130,190,242,.6)}
+.pg-btn{font-family:inherit;font-size:12.5px;color:#9FB4CB;background:none;border:1px solid rgba(160,198,235,.2);padding:6px 12px;border-radius:2px;cursor:pointer}
+.pg-btn:hover{color:#fff;border-color:rgba(130,190,242,.45)}
+.pg-count{font-family:ui-monospace,monospace;font-size:11.5px;color:#6E86A0;direction:ltr}
+
+/* JS */
+(function(){
+  const dots = [...document.querySelectorAll('#pgDots .pg-dot')];
+  const count = document.getElementById('pgCount');
+  let cur = 0;
+  const render = () => { dots.forEach((d,i) => d.classList.toggle('on', i === cur)); count.textContent = `${cur+1} / ${dots.length}`; };
+  dots.forEach((d,i) => d.addEventListener('click', () => { cur = i; render(); }));
+  document.getElementById('pgNext').onclick = () => { cur = Math.min(cur+1, dots.length-1); render(); };
+  document.getElementById('pgPrev').onclick = () => { cur = Math.max(cur-1, 0); render(); };
+})();
