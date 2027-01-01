@@ -1,0 +1,35 @@
+<!-- פיענוח טקסט / text scramble -->
+<p class="sc-line" id="scLine" data-text="מערכת מוכנה">מערכת מוכנה</p>
+<button class="mini" type="button" id="scBtn">פענחו שוב</button>
+
+/* CSS */
+.sc-line{margin:0;font-family:ui-monospace,'Assistant',monospace;font-size:clamp(18px,3vw,26px);letter-spacing:.5px;color:#A9D6FA;direction:rtl;min-height:1.4em}
+.sc-line.scrambling{color:#82BEF2}
+
+/* JS */
+(function(){
+  const line = document.getElementById('scLine');
+  const CHARS = 'אבגדהוזחטיכלמנסעפצקרשת01#/\\';
+  let raf = null;
+  function scramble(){
+    const target = line.dataset.text;
+    const start = performance.now();
+    line.classList.add('scrambling');
+    cancelAnimationFrame(raf);
+    function step(now){
+      const p = Math.min((now - start) / 1200, 1);
+      const settled = Math.floor(p * target.length);
+      let out = '';
+      for (let i = 0; i < target.length; i++) {
+        if (target[i] === ' ') { out += ' '; continue; }
+        out += i < settled ? target[i] : CHARS[Math.floor(Math.random() * CHARS.length)];
+      }
+      line.textContent = out;
+      if (p < 1) raf = requestAnimationFrame(step);
+      else { line.textContent = target; line.classList.remove('scrambling'); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  document.getElementById('scBtn').addEventListener('click', scramble);
+  line.addEventListener('pointerenter', scramble);
+})();
