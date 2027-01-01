@@ -1,0 +1,17 @@
+<!-- סולם טיפוגרפי / type scale -->
+<div class="f-type">
+  <div class="f-type-row"><span class="tk">display / 64</span><p style="font-size:64px;line-height:1.02;letter-spacing:-2.4px;font-weight:800">ממשק</p></div>
+  <div class="f-type-row"><span class="tk">h1 / 40</span><p style="font-size:40px;line-height:1.1;letter-spacing:-1.2px;font-weight:700">ספריית ממשקים</p></div>
+  <div class="f-type-row"><span class="tk">h2 / 28</span><p style="font-size:28px;line-height:1.2;letter-spacing:-.7px;font-weight:700">קו התקדמות</p></div>
+  <div class="f-type-row"><span class="tk">lead / 19</span><p style="font-size:19px;line-height:1.55;color:#C3D4E6">פסקה שמובילה את המסך, קצרה ומדויקת.</p></div>
+  <div class="f-type-row"><span class="tk">body / 17</span><p style="font-size:17px;line-height:1.6;color:#BACDE0">הטקסט הרגיל. 17px ולא 14, כי קוראים אותו בעברית.</p></div>
+  <div class="f-type-row"><span class="tk">small / 14</span><p style="font-size:14px;line-height:1.5;color:#9FB4CB">הערת שוליים, מטא, חתימה.</p></div>
+  <div class="f-type-row"><span class="tk">caption / 12</span><p style="font-size:12px;line-height:1.4;color:#6E86A0;letter-spacing:.4px">תווית · CAPTION</p></div>
+</div>
+
+/* CSS */
+.f-type{display:grid;gap:2px}
+.f-type-row{display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid rgba(160,198,235,.09)}
+.f-type-row:last-child{border-bottom:0}
+.f-type-row .tk{flex:0 0 104px;font-family:ui-monospace,monospace;font-size:11px;color:#6E86A0;direction:ltr;letter-spacing:.3px}
+.f-type-row p{margin:0;color:#E7EFF8}
