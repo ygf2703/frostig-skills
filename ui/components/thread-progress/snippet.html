@@ -1,0 +1,47 @@
+<!-- קו התקדמות חוט / thread progress -->
+<div class="thread" id="thDemo" style="--p:0%">
+  <ol class="tsteps">
+    <li class="tstep"><span class="tdot">1</span><span class="tlb">קליטה</span></li>
+    <li class="tstep"><span class="tdot">2</span><span class="tlb">בדיקה</span></li>
+    <li class="tstep"><span class="tdot">3</span><span class="tlb">אישור</span></li>
+    <li class="tstep"><span class="tdot">4</span><span class="tlb">שליחה</span></li>
+    <li class="tstep"><span class="tdot">5</span><span class="tlb">סיום</span></li>
+  </ol>
+  <div class="ttrack"><span class="tfill"></span><span class="thead"></span></div>
+</div>
+<div class="tctl"><button class="mini" type="button" id="thPrev">חזור</button><span class="tstate" id="thState">שלב 1 מתוך 5</span><button class="mini" type="button" id="thNext">הבא</button></div>
+
+/* CSS */
+.thread{position:relative;padding:8px 0 4px}
+.tsteps{list-style:none;margin:0;padding:0;display:flex;position:relative;z-index:2}
+.tstep{flex:1;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;cursor:pointer}
+.tdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;position:relative;border:1px solid rgba(160,198,235,.32);background:#071526;color:#7E96AF;font-size:12px;font-weight:600;transition:.45s cubic-bezier(.22,1,.36,1)}
+.tstep.done .tdot{background:#82BEF2;border-color:#82BEF2;color:#04121F}
+.tstep.now .tdot{background:#0B1D33;border-color:#A9D6FA;color:#fff;box-shadow:0 0 0 5px rgba(130,190,242,.12),0 0 22px rgba(130,190,242,.55)}
+.tstep.now .tdot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(130,190,242,.45);animation:tPulse 2.4s ease-out infinite}
+@keyframes tPulse{0%{transform:scale(.8);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.tlb{font-size:12.5px;color:#6E86A0;transition:.35s;white-space:nowrap}
+.tstep.now .tlb{color:#E7EFF8;font-weight:600}
+.tstep.done .tlb{color:#9FB4CB}
+.ttrack{position:absolute;top:20px;inset-inline:10%;height:2px;z-index:1;background:rgba(160,198,235,.14);border-radius:2px}
+.tfill{position:absolute;inset-inline-start:0;top:0;height:100%;width:var(--p,0%);background:linear-gradient(to left,rgba(78,143,212,.25),#82BEF2 55%,#A9D6FA);box-shadow:0 0 16px rgba(130,190,242,.5);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.thead{position:absolute;top:50%;inset-inline-start:var(--p,0%);width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(130,190,242,.3),0 0 18px 3px rgba(130,190,242,.75);transform:translate(50%,-50%);transition:inset-inline-start .8s cubic-bezier(.22,1,.36,1)}
+.tctl{display:flex;align-items:center;gap:10px;margin-top:22px;justify-content:center}
+.tstate{font-size:12.5px;color:#6E86A0;min-width:86px;text-align:center}
+
+/* JS */
+(function(){
+  const thread = document.getElementById('thDemo');
+  const steps = [...thread.querySelectorAll('.tstep')];
+  const state = document.getElementById('thState');
+  let i = 0;
+  function render(){
+    steps.forEach((s, n) => { s.classList.toggle('done', n < i); s.classList.toggle('now', n === i); });
+    thread.style.setProperty('--p', (i / (steps.length - 1)) * 100 + '%');
+    state.textContent = `שלב ${i + 1} מתוך ${steps.length}`;
+  }
+  document.getElementById('thNext').onclick = () => { i = Math.min(i + 1, steps.length - 1); render(); };
+  document.getElementById('thPrev').onclick = () => { i = Math.max(i - 1, 0); render(); };
+  steps.forEach((s, n) => s.addEventListener('click', () => { i = n; render(); }));
+  render();
+})();
