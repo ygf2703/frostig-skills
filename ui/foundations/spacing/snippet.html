@@ -1,0 +1,25 @@
+<!-- קצב מרווחים / spacing rhythm -->
+<div class="f-space">
+  <div class="f-space-bars">
+    <div><i style="--h:4px"></i><b>4</b></div><div><i style="--h:8px"></i><b>8</b></div>
+    <div><i style="--h:12px"></i><b>12</b></div><div><i style="--h:16px"></i><b>16</b></div>
+    <div><i style="--h:24px"></i><b>24</b></div><div><i style="--h:32px"></i><b>32</b></div>
+    <div><i style="--h:48px"></i><b>48</b></div><div><i style="--h:64px"></i><b>64</b></div>
+  </div>
+  <div class="f-space-card">
+    <h4>כרטיס עם קצב</h4>
+    <p>כותרת, פסקה קצרה, וכפתור — שלושת הרווחים מגיעים מאותו סולם.</p>
+    <span class="btn">פעולה</span>
+  </div>
+</div>
+
+/* CSS */
+.f-space{display:grid;gap:26px}
+.f-space-bars{display:flex;align-items:flex-end;gap:10px;height:86px}
+.f-space-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+.f-space-bars i{display:block;width:100%;height:var(--h);background:linear-gradient(180deg,#82BEF2,rgba(130,190,242,.25));border-radius:1px}
+.f-space-bars b{font-family:ui-monospace,monospace;font-size:11px;color:#6E86A0;font-weight:500}
+.f-space-card{padding:24px;border:1px solid rgba(160,198,235,.16);background:rgba(11,29,51,.7);display:grid;gap:8px}
+.f-space-card h4{margin:0;font-size:19px;font-weight:700}
+.f-space-card p{margin:0 0 8px;font-size:14.5px;color:#9FB4CB;line-height:1.55}
+.f-space-card .btn{justify-self:start;margin-top:8px;font-size:13px;font-weight:600;color:#04121F;background:#A9D6FA;padding:8px 16px;border-radius:2px}
