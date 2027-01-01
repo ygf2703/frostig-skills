@@ -1,0 +1,29 @@
+<!-- כרטיס עם אופי / card tile -->
+<div class="ct-grid">
+  <a class="ct" href="#i-card-tile" onclick="return false">
+    <span class="ct-k">פרויקט</span>
+    <b>ספריית ממשקים</b>
+    <span class="ct-d">46 פריטים, דמו לכל אחד, קוד להעתקה</span>
+    <span class="ct-go">לפתיחה <i>←</i></span>
+  </a>
+  <a class="ct" href="#i-card-tile" onclick="return false">
+    <span class="ct-k">מדריך</span>
+    <b>שומר הסף</b>
+    <span class="ct-d">סוכן שפוסל מסך שנראה כמו כל השאר</span>
+    <span class="ct-go">לפתיחה <i>←</i></span>
+  </a>
+</div>
+
+/* CSS */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct{position:relative;display:grid;gap:6px;padding:22px 20px 18px;text-decoration:none;background:linear-gradient(160deg,rgba(16,42,70,.85),rgba(7,19,36,.9));border:1px solid rgba(160,198,235,.16);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:border-color .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+.ct::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#82BEF2,transparent);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.ct:hover{border-color:rgba(130,190,242,.45);transform:translateY(-2px)}
+.ct:hover::after{transform:scaleX(1)}
+.ct-k{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#F2C744}
+.ct b{font-size:19px;color:#E7EFF8;letter-spacing:-.4px}
+.ct-d{font-size:13px;color:#9FB4CB;line-height:1.5}
+.ct-go{margin-top:10px;font-size:12.5px;color:#82BEF2;display:flex;align-items:center;gap:7px}
+.ct-go i{font-style:normal;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.ct:hover .ct-go i{transform:translateX(-5px)}
+@media (max-width:560px){.ct-grid{grid-template-columns:1fr}}
